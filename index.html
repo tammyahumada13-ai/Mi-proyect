@@ -1,360 +1,153 @@
-<<!DOCTYPE html>
-
-<html class="light" lang="es"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
-      tailwind.config = {
-        darkMode: "class",
-        theme: {
-          extend: {
-            "colors": {
-                    "on-surface-variant": "#45483f",
-                    "error": "#ba1a1a",
-                    "on-primary-fixed-variant": "#3c4b2f",
-                    "on-tertiary": "#ffffff",
-                    "surface-container-high": "#ebe8df",
-                    "surface-bright": "#fcf9f0",
-                    "on-background": "#1c1c17",
-                    "on-secondary": "#ffffff",
-                    "background": "#fcf9f0",
-                    "surface-variant": "#e5e2da",
-                    "tertiary-fixed-dim": "#c0cab2",
-                    "primary": "#455538",
-                    "on-secondary-container": "#596a47",
-                    "inverse-on-surface": "#f3f1e8",
-                    "on-tertiary-fixed-variant": "#414a37",
-                    "primary-fixed": "#d6e9c2",
-                    "tertiary-fixed": "#dce6cd",
-                    "secondary-container": "#d5e9be",
-                    "on-tertiary-container": "#e2ecd2",
-                    "on-tertiary-fixed": "#161e0e",
-                    "surface-container-low": "#f6f3eb",
-                    "surface-dim": "#dcdad1",
-                    "tertiary-container": "#626b57",
-                    "on-primary": "#ffffff",
-                    "secondary-fixed": "#d5e9be",
-                    "on-secondary-fixed": "#111f05",
-                    "on-surface": "#1c1c17",
-                    "inverse-primary": "#bacda8",
-                    "on-primary-container": "#dbeec8",
-                    "on-error-container": "#93000a",
-                    "on-secondary-fixed-variant": "#3b4c2c",
-                    "surface": "#fcf9f0",
-                    "primary-container": "#5c6d4e",
-                    "secondary": "#536442",
-                    "tertiary": "#4a5340",
-                    "inverse-surface": "#31312b",
-                    "surface-tint": "#536345",
-                    "outline-variant": "#c5c8bc",
-                    "on-error": "#ffffff",
-                    "surface-container-highest": "#e5e2da",
-                    "on-primary-fixed": "#111f07",
-                    "primary-fixed-dim": "#bacda8",
-                    "surface-container": "#f1eee5",
-                    "secondary-fixed-dim": "#bacda3",
-                    "error-container": "#ffdad6",
-                    "surface-container-lowest": "#ffffff",
-                    "outline": "#75786f"
-            },
-            "borderRadius": {
-                    "DEFAULT": "0.25rem",
-                    "lg": "0.5rem",
-                    "xl": "0.75rem",
-                    "full": "9999px"
-            },
-            "spacing": {
-                    "base": "8px",
-                    "container-max": "1200px",
-                    "sm": "12px",
-                    "lg": "48px",
-                    "gutter": "24px",
-                    "xs": "4px",
-                    "xl": "80px",
-                    "md": "24px"
-            },
-            "fontFamily": {
-                    "h2": ["Manrope"],
-                    "caption": ["Manrope"],
-                    "body-md": ["Manrope"],
-                    "label": ["Manrope"],
-                    "h3": ["Manrope"],
-                    "body-lg": ["Manrope"],
-                    "h1": ["Manrope"]
-            },
-            "fontSize": {
-                    "h2": ["32px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
-                    "caption": ["11px", {"lineHeight": "1.2", "letterSpacing": "0", "fontWeight": "500"}],
-                    "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
-                    "label": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
-                    "h3": ["24px", {"lineHeight": "1.4", "letterSpacing": "0", "fontWeight": "500"}],
-                    "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
-                    "h1": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}]
-            }
-          },
-        },
-      }
-    </script>
-<style>
-        body { font-family: 'Manrope', sans-serif; }
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-        }
-        .bento-grid {
-            display: grid;
-            grid-template-columns: repeat(12, 1fr);
-            gap: 24px;
-        }
+<!DOCTYPE html>
+<html class="light" lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Tamara Ahumada - Dashboard Integral</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700&display=swap" rel="stylesheet"/>
+    <style>
+        body { font-family: 'Manrope', sans-serif; background-color: #fcf9f0; }
+        .section-content { display: none; }
+        .section-content.active { display: block; }
+        [contenteditable]:focus { outline: 2px solid #455538; background: #fff; padding: 2px; border-radius: 4px; }
+        .nav-btn.active { background-color: #e5e7eb; color: #064e3b; font-weight: 700; }
     </style>
 </head>
-<body class="bg-background text-on-surface">
-<!-- SideNavBar -->
+<body class="text-stone-900">
+
 <aside class="h-screen w-64 border-r fixed left-0 top-0 bg-stone-50 border-stone-200 flex flex-col p-4 gap-2 z-50">
-<div class="flex items-center gap-3 px-2 mb-8">
-<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center overflow-hidden">
-<img alt="Tamara's Workspace Logo" class="w-full h-full object-cover" data-alt="A professional close-up portrait of a woman in her 30s with a warm and focused expression. She is in a bright, modern studio with soft, natural lighting that emphasizes a clean and therapeutic atmosphere. The aesthetic is sophisticated and minimalist, aligned with a high-end wellness brand featuring soft beige and muted olive tones. Her workspace logo is subtly visible in the background, conveying expertise and serenity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnslPeQoElhv0wOJf1KkQe-4Du08Bf9UGX6emVx8UH_CZmhcSaNNj0fntTBcOodRzxUE74b690TBUdWCIXY0iSV--kqZHb0d5YzC_lpSYFR5r0_z4XxArfkzaaYEN26b_ZS7Fp0NgRdmrR-X1Ma5lEDLO_0eMdYbjza-blbHUXjm3ekhCF9PIQPibe6B5BSaSVoLEYaTprgHSOwwbep4PB7ZgP8VaiDJlB7i9J-lWyEwZmD-4ZR9TXTEexX34QxkpqGNBBlFt4RIw"/>
-</div>
-<div class="flex flex-col">
-<span class="text-lg font-bold text-stone-900">Tamara</span>
-<span class="font-caption text-stone-500">Multi-tenant Workspace</span>
-</div>
-</div>
-<nav class="flex flex-col gap-1">
-<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-stone-200/50 text-emerald-900 font-semibold transition-colors" href="#">
-<span class="material-symbols-outlined" data-icon="spa">spa</span>
-<span class="font-label">Masoterapia</span>
-</a>
-<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-stone-600 hover:bg-stone-200 transition-colors" href="#">
-<span class="material-symbols-outlined" data-icon="school">school</span>
-<span class="font-label">Estudios</span>
-</a>
-<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-stone-600 hover:bg-stone-200 transition-colors" href="#">
-<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
-<span class="font-label">El Santuario</span>
-</a>
-<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-stone-600 hover:bg-stone-200 transition-colors" href="#">
-<span class="material-symbols-outlined" data-icon="payments">payments</span>
-<span class="font-label">Finanzas</span>
-</a>
-<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-stone-600 hover:bg-stone-200 transition-colors" href="#">
-<span class="material-symbols-outlined" data-icon="description">description</span>
-<span class="font-label">Notas</span>
-</a>
-<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-stone-600 hover:bg-stone-200 transition-colors mt-auto" href="#">
-<span class="material-symbols-outlined" data-icon="settings">settings</span>
-<span class="font-label">Ajustes</span>
-</a>
-</nav>
+    <div class="flex items-center gap-3 px-2 mb-8">
+        <div class="w-10 h-10 rounded-lg bg-green-800 flex items-center justify-center text-white font-bold">TA</div>
+        <div class="flex flex-col text-sm">
+            <span class="font-bold">Tamara Ahumada</span>
+            <span class="text-stone-500">San Juan, Argentina</span>
+        </div>
+    </div>
+    <nav class="flex flex-col gap-1">
+        <button onclick="showSection('inicio', this)" class="nav-btn active flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-stone-200 transition-all">
+            <span class="material-symbols-outlined">dashboard</span><span>Inicio</span>
+        </button>
+        <button onclick="showSection('masoterapia', this)" class="nav-btn flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-stone-200 transition-all">
+            <span class="material-symbols-outlined">spa</span><span>Masoterapia</span>
+        </button>
+        <button onclick="showSection('estudios', this)" class="nav-btn flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-stone-200 transition-all">
+            <span class="material-symbols-outlined">school</span><span>Estudios</span>
+        </button>
+        <button onclick="showSection('santuario', this)" class="nav-btn flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-stone-200 transition-all">
+            <span class="material-symbols-outlined">favorite</span><span>El Santuario</span>
+        </button>
+        <button onclick="showSection('finanzas', this)" class="nav-btn flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-stone-200 transition-all">
+            <span class="material-symbols-outlined">payments</span><span>Finanzas</span>
+        </button>
+        <button onclick="showSection('notas', this)" class="nav-btn flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-stone-200 transition-all">
+            <span class="material-symbols-outlined">description</span><span>Notas</span>
+        </button>
+    </nav>
 </aside>
-<!-- Main Canvas Area -->
-<main class="ml-64 min-h-screen">
-<!-- TopNavBar -->
-<header class="flex justify-between items-center w-full px-6 py-3 sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200">
-<h1 class="text-xl font-semibold text-stone-900 font-h3">Tamara's Dashboard</h1>
-<div class="flex items-center gap-6">
-<div class="relative">
-<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-stone-400" data-icon="search">search</span>
-<input class="bg-surface-container-low border-none rounded-full pl-10 pr-4 py-1.5 text-sm w-64 focus:ring-2 focus:ring-primary/20" placeholder="Search workspace..." type="text"/>
-</div>
-<div class="flex items-center gap-4 text-stone-500">
-<button class="hover:text-emerald-600 transition-colors">
-<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
-</button>
-<button class="hover:text-emerald-600 transition-colors">
-<span class="material-symbols-outlined" data-icon="apps">apps</span>
-</button>
-<div class="w-8 h-8 rounded-full bg-stone-200 overflow-hidden border border-stone-300">
-<img alt="Tamara" class="w-full h-full object-cover" data-alt="A focused headshot of a woman with a professional yet approachable demeanor, suitable for a healthcare or therapist profile. The background is a soft, out-of-focus wellness room with plants and warm wood tones. The image lighting is bright and clean, capturing a high-end, calm aesthetic with a color palette of muted greens and soft whites." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-0XiI-FRvxLXb43IQZXBHDLsqFq_GppP5wNC1CFC3nXnOR4QsGy4NJ2mNexvFhC1Mc6dqVUc08ywdv4O7v8or19nExhebtdPDNEshGS1DyCNsfab0TpwM71TDOCDfOSUlacNJG_Ei5j3aN0hWq0JuiiC79MpgmNVLOJlKWunC7h7H6C4F_zqSkoH8_9MocRxkW0p1J1Tq7Kv1uECSmvrJP9c6lMCGG7-msakH0si6rBLERMvTy65TgE9j8lDbDVOi_lU44rLgHCY"/>
-</div>
-</div>
-</div>
-</header>
-<!-- Content Canvas -->
-<div class="p-8 max-w-[1200px] mx-auto">
-<div class="bento-grid">
-<!-- Widget: Masoterapia (Appointments) -->
-<section class="col-span-8 bg-surface-container-lowest rounded-xl p-6 border border-outline-variant shadow-sm">
-<div class="flex justify-between items-center mb-6">
-<div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-primary" data-icon="calendar_today">calendar_today</span>
-<h2 class="font-h3 text-stone-900">Masoterapia: Próximos Turnos</h2>
-</div>
-<button class="text-primary font-label flex items-center gap-1 hover:underline">
-                            Ver todos <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
-</button>
-</div>
-<div class="space-y-4">
-<!-- Appointment Card -->
-<div class="flex items-center border border-outline-variant rounded-lg overflow-hidden bg-white hover:shadow-md transition-shadow">
-<div class="w-20 py-4 bg-primary-container text-white flex flex-col items-center justify-center">
-<span class="text-xs uppercase font-bold tracking-widest">Hoy</span>
-<span class="text-xl font-bold">16:30</span>
-</div>
-<div class="flex-1 px-4 py-3 border-l border-outline-variant">
-<h4 class="font-bold text-stone-800">Masaje Descontracturante</h4>
-<p class="text-sm text-stone-500">Paciente: Elena Ricci</p>
-</div>
-<div class="px-4">
-<span class="px-3 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed text-xs font-bold">Confirmado</span>
-</div>
-</div>
-<!-- Appointment Card -->
-<div class="flex items-center border border-outline-variant rounded-lg overflow-hidden bg-white hover:shadow-md transition-shadow">
-<div class="w-20 py-4 bg-surface-variant text-on-surface-variant flex flex-col items-center justify-center">
-<span class="text-xs uppercase font-bold tracking-widest">Mañ</span>
-<span class="text-xl font-bold">10:00</span>
-</div>
-<div class="flex-1 px-4 py-3 border-l border-outline-variant">
-<h4 class="font-bold text-stone-800">Drenaje Linfático</h4>
-<p class="text-sm text-stone-500">Paciente: Marcos Galperín</p>
-</div>
-<div class="px-4">
-<span class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-xs font-bold">Pendiente</span>
-</div>
-</div>
-</div>
-</section>
-<!-- Widget: Finanzas -->
-<section class="col-span-4 bg-surface-container-lowest rounded-xl p-6 border border-outline-variant shadow-sm flex flex-col">
-<div class="flex items-center gap-2 mb-6">
-<span class="material-symbols-outlined text-secondary" data-icon="account_balance_wallet">account_balance_wallet</span>
-<h2 class="font-h3 text-stone-900">Finanzas</h2>
-</div>
-<div class="mb-6">
-<span class="font-caption text-stone-500 block">Balance Mensual</span>
-<span class="text-h2 font-bold text-stone-900">$142.500</span>
-<div class="flex items-center gap-1 text-emerald-600 mt-1">
-<span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
-<span class="font-caption font-bold">+12% vs last month</span>
-</div>
-</div>
-<div class="mt-auto pt-4 border-t border-stone-100">
-<div class="h-24 flex items-end gap-2 px-2">
-<div class="flex-1 bg-primary-fixed rounded-t-sm h-12"></div>
-<div class="flex-1 bg-primary-fixed rounded-t-sm h-16"></div>
-<div class="flex-1 bg-primary-fixed rounded-t-sm h-14"></div>
-<div class="flex-1 bg-primary rounded-t-sm h-20"></div>
-<div class="flex-1 bg-primary-fixed rounded-t-sm h-10"></div>
-</div>
-</div>
-</section>
-<!-- Widget: Progreso Estudios -->
-<section class="col-span-4 bg-surface-container-lowest rounded-xl p-6 border border-outline-variant shadow-sm">
-<div class="flex items-center gap-2 mb-6">
-<span class="material-symbols-outlined text-stone-600" data-icon="auto_stories">auto_stories</span>
-<h2 class="font-h3 text-stone-900">Estudios</h2>
-</div>
-<div class="space-y-6">
-<div>
-<div class="flex justify-between mb-2">
-<span class="font-label text-stone-700">Corte y Confección</span>
-<span class="font-caption font-bold">85%</span>
-</div>
-<div class="w-full bg-stone-200 rounded-full h-1.5">
-<div class="bg-primary h-1.5 rounded-full" style="width: 85%"></div>
-</div>
-</div>
-<div>
-<div class="flex justify-between mb-2">
-<span class="font-label text-stone-700">Moldería Industrial</span>
-<span class="font-caption font-bold">40%</span>
-</div>
-<div class="w-full bg-stone-200 rounded-full h-1.5">
-<div class="bg-primary h-1.5 rounded-full" style="width: 40%"></div>
-</div>
-</div>
-<div>
-<div class="flex justify-between mb-2">
-<span class="font-label text-stone-700">Tecnicatura</span>
-<span class="font-caption font-bold">62%</span>
-</div>
-<div class="w-full bg-stone-200 rounded-full h-1.5">
-<div class="bg-primary h-1.5 rounded-full" style="width: 62%"></div>
-</div>
-</div>
-</div>
-</section>
-<!-- Widget: Notas Rápidas -->
-<section class="col-span-4 bg-[#fefcf0] rounded-xl p-6 border border-outline-variant shadow-sm rotate-1 transform hover:rotate-0 transition-transform">
-<div class="flex items-center gap-2 mb-4">
-<span class="material-symbols-outlined text-amber-600" data-icon="edit_note">edit_note</span>
-<h2 class="font-h3 text-stone-900">Notas Rápidas</h2>
-</div>
-<p class="font-body-md text-stone-700 leading-relaxed italic">
-                        "Recordar llamar a la proveedora de aceites esenciales el martes por la mañana. Revisar patrones de moldería para el examen de fin de mes."
-                    </p>
-<div class="mt-6 flex gap-2">
-<button class="w-8 h-8 rounded-full bg-white shadow-sm border border-stone-200 flex items-center justify-center">
-<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
-</button>
-</div>
-</section>
-<!-- Widget: Lista de Tareas (Focus) -->
-<section class="col-span-4 bg-surface-container-lowest rounded-xl p-6 border border-outline-variant shadow-sm">
-<div class="flex items-center gap-2 mb-6">
-<span class="material-symbols-outlined text-stone-600" data-icon="checklist">checklist</span>
-<h2 class="font-h3 text-stone-900">Pendientes</h2>
-</div>
-<ul class="space-y-3">
-<li class="flex items-start gap-3 group">
-<input class="mt-1 rounded border-stone-300 text-primary focus:ring-primary" type="checkbox"/>
-<div class="flex flex-col">
-<span class="font-label text-stone-800 line-through opacity-50">Leer "Anatomía del Movimiento"</span>
-<span class="text-[10px] text-stone-400">Completado</span>
-</div>
-</li>
-<li class="flex items-start gap-3 group">
-<input class="mt-1 rounded border-stone-300 text-primary focus:ring-primary" type="checkbox"/>
-<div class="flex flex-col">
-<span class="font-label text-stone-800">Ver Masterclass: Drenaje Facial</span>
-<span class="text-[10px] text-stone-400">Duración: 45 min</span>
-</div>
-</li>
-<li class="flex items-start gap-3 group">
-<input class="mt-1 rounded border-stone-300 text-primary focus:ring-primary" type="checkbox"/>
-<div class="flex flex-col">
-<span class="font-label text-stone-800">Practicar trazado de falda base</span>
-<span class="text-[10px] text-stone-400">Tarea de Moldería</span>
-</div>
-</li>
-</ul>
-</section>
-<!-- Widget: Música (Spotify/YouTube) -->
-<section class="col-span-12 bg-inverse-surface rounded-xl p-6 shadow-xl flex items-center gap-8 text-white relative overflow-hidden">
-<div class="absolute right-0 top-0 opacity-10 pointer-events-none transform translate-x-1/4 -translate-y-1/4">
-<span class="material-symbols-outlined text-[120px]" data-icon="music_note">music_note</span>
-</div>
-<div class="w-24 h-24 rounded-lg overflow-hidden shadow-2xl relative z-10">
-<img alt="Current Track" class="w-full h-full object-cover" data-alt="A moody, high-contrast photograph of a record player needle resting on a vinyl disc. The lighting is low and warm, creating a cozy and atmospheric vibe that suggests relaxation and focus. The color palette is dominated by deep blacks and rich browns, with golden highlights on the metallic parts of the turntable." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIJKTIgIfq2Jv0cd88J-50pU7hE2WjoKugSiY0EiizfJWW1l3TNKjc46zxVZ1qJSaXkOhh4ATxPpdX3Djf4JckRHXGOrssDryl_Dg2qkED0JWoLNkI89zSYpRJ04ue9NbMTqr1x_MNY9zFL3FOAzz-BmCRIIj4ywbgY8JbnGbBgaIBbbkQlTDmDs4CJYmOkZkVMCl6nnf5c0OSZroJvC5oh1ijFEIO-JXNm9EJUMQIsY6lxpbKmvxkVDTE2EU0Ae24kqqftgB9thk"/>
-</div>
-<div class="flex-1 relative z-10">
-<span class="text-xs font-bold uppercase tracking-[0.2em] text-stone-400">Now Playing</span>
-<h3 class="text-xl font-bold mt-1">Deep Focus: Wellness Ambient</h3>
-<p class="text-stone-300">Spotify Curated Playlist</p>
-<div class="flex items-center gap-6 mt-4">
-<span class="material-symbols-outlined cursor-pointer hover:scale-110 transition-transform" data-icon="skip_previous">skip_previous</span>
-<div class="w-10 h-10 rounded-full bg-white text-stone-900 flex items-center justify-center cursor-pointer hover:scale-105 transition-transform shadow-lg">
-<span class="material-symbols-outlined" data-icon="pause" style="font-variation-settings: 'FILL' 1;">pause</span>
-</div>
-<span class="material-symbols-outlined cursor-pointer hover:scale-110 transition-transform" data-icon="skip_next">skip_next</span>
-</div>
-</div>
-<div class="flex flex-col items-end gap-2 relative z-10">
-<div class="w-48 h-1 bg-stone-700 rounded-full overflow-hidden">
-<div class="h-full bg-primary-fixed w-1/3"></div>
-</div>
-<span class="text-[10px] font-mono text-stone-400">01:14 / 03:45</span>
-</div>
-</section>
-</div>
-</div>
-<!-- Floating Action Button -->
-<button class="fixed bottom-10 right-10 w-14 h-14 rounded-full bg-primary text-white shadow-xl flex items-center justify-center hover:scale-110 transition-all z-50">
-<span class="material-symbols-outlined text-3xl" data-icon="add">add</span>
-</button>
+
+<main class="ml-64 p-8">
+    
+    <div id="inicio" class="section-content active">
+        <header class="mb-8"><h1 class="text-3xl font-bold">Dashboard General</h1><p class="text-stone-500">Bienvenida a tu espacio de trabajo.</p></header>
+        <div class="grid grid-cols-12 gap-6">
+            <div class="col-span-8 bg-white p-6 rounded-xl border shadow-sm">
+                <h2 class="font-bold mb-4 flex items-center gap-2"><span class="material-symbols-outlined text-green-700">event</span> Turnos de Hoy</h2>
+                <div contenteditable="true" id="save-inicio-turnos" class="space-y-2">Haga clic aquí para anotar los turnos del día...</div>
+            </div>
+            <div class="col-span-4 bg-amber-50 p-6 rounded-xl border border-amber-200">
+                <h2 class="font-bold mb-2">Recordatorio</h2>
+                <div contenteditable="true" id="save-inicio-nota" class="text-sm italic">Escribe algo importante aquí...</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="masoterapia" class="section-content">
+        <header class="mb-8"><h1 class="text-3xl font-bold text-green-800">Masoterapia</h1><p class="text-stone-500">Gestión de turnos y fichas de pacientes.</p></header>
+        <div class="bg-white p-6 rounded-xl border">
+            <div contenteditable="true" id="save-masoterapia-tabla" class="w-full">
+                <table class="w-full text-left">
+                    <tr class="border-b"><th class="py-2">Paciente</th><th>Tratamiento</th><th>Hora</th></tr>
+                    <tr><td class="py-2">Nombre Paciente</td><td>Descontracturante</td><td>16:00</td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="estudios" class="section-content">
+        <header class="mb-8"><h1 class="text-3xl font-bold text-blue-800">Estudios y Moldería</h1><p class="text-stone-500">Seguimiento de la Escuela de Oficios y Tecnicatura.</p></header>
+        <div class="grid grid-cols-2 gap-6">
+            <div class="bg-white p-6 rounded-xl border">
+                <h3 class="font-bold mb-4">Progreso de Materias</h3>
+                <div contenteditable="true" id="save-estudios-lista" class="space-y-4">
+                    <p>• Moldería Industrial: 40%</p>
+                    <p>• Corte y Confección: 85%</p>
+                </div>
+            </div>
+            <div class="bg-white p-6 rounded-xl border">
+                <h3 class="font-bold mb-4">Láminas y Tareas</h3>
+                <div contenteditable="true" id="save-estudios-tareas" class="min-h-[100px]">Escribe las tareas pendientes de la semana...</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="santuario" class="section-content">
+        <header class="mb-8"><h1 class="text-3xl font-bold text-rose-700">El Santuario</h1><p class="text-stone-500">Tu espacio de bienestar y escritura terapéutica.</p></header>
+        <div class="bg-rose-50 p-8 rounded-xl border border-rose-200 min-h-[400px]">
+            <h2 class="font-h3 mb-4">Escritura Terapéutica</h2>
+            <div contenteditable="true" id="save-santuario-texto" class="text-lg leading-relaxed outline-none">
+                Este es un espacio para ti. Escribe libremente cómo te sientes hoy...
+            </div>
+        </div>
+    </div>
+
+    <div id="finanzas" class="section-content">
+        <header class="mb-8"><h1 class="text-3xl font-bold text-emerald-800">Finanzas</h1><p class="text-stone-500">Control de ingresos y egresos.</p></header>
+        <div class="grid grid-cols-3 gap-6">
+            <div class="bg-white p-6 rounded-xl border text-center">
+                <span class="text-stone-500 block">Ingresos Mes</span>
+                <span contenteditable="true" id="save-finanzas-ingresos" class="text-2xl font-bold text-green-700">$0.00</span>
+            </div>
+            <div class="bg-white p-6 rounded-xl border text-center">
+                <span class="text-stone-500 block">Gastos Mes</span>
+                <span contenteditable="true" id="save-finanzas-gastos" class="text-2xl font-bold text-red-700">$0.00</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="notas" class="section-content">
+        <header class="mb-8"><h1 class="text-3xl font-bold">Notas y Archivo</h1><p class="text-stone-500">Ideas, proveedores y recordatorios.</p></header>
+        <div contenteditable="true" id="save-notas-general" class="bg-white p-6 rounded-xl border min-h-[300px]">
+            Empieza a escribir tus notas generales aquí...
+        </div>
+    </div>
+
+    <section class="mt-8 bg-stone-900 rounded-xl p-4 shadow-xl">
+        <iframe style="border-radius:12px" src="https://open.spotify.com/embed/playlist/37i9dQZF1DWZqd5JicXIJp" width="100%" height="80" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    </section>
 </main>
-</body></html>" content="black">
+
+<script>
+    function showSection(sectionId, btn) {
+        document.querySelectorAll('.section-content').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(sectionId).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    const saveKeys = [
+        'save-inicio-turnos', 'save-inicio-nota', 'save-masoterapia-tabla', 
+        'save-estudios-lista', 'save-estudios-tareas', 'save-santuario-texto', 
+        'save-finanzas-ingresos', 'save-finanzas-gastos', 'save-notas-general'
+    ];
+
+    saveKeys.forEach(id => {
+        const el = document.getElementById(id);
+        if (localStorage.getItem(id)) el.innerHTML = localStorage.getItem(id);
+        el.addEventListener('input', () => localStorage.setItem(id, el.innerHTML));
+    });
+</script>
+</body>
+</html>
+
